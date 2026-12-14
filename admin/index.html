@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>GameCast — ადმინ პანელი</title>
+<link rel="icon" type="image/png" href="../img/mic-red.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@400;700;900&family=Noto+Sans+Georgian:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+<header class="bar">
+  <a href="../" class="brand"><img src="../img/logo.png" alt="GameCast" height="44"></a>
+  <strong>ადმინ პანელი</strong>
+  <span class="grow"></span>
+  <span id="who" class="muted"></span>
+  <button type="button" id="logout" class="btn ghost" hidden>გასვლა</button>
+</header>
+
+<main class="wrap">
+  <p id="status" class="note" role="status" hidden></p>
+
+  <section id="login" hidden class="panel narrow">
+    <h1>შესვლა</h1>
+    <p class="muted">შედი იმავე Google ანგარიშით, რომლითაც ggi.ge-ზე ადმინი ხარ.</p>
+    <button type="button" id="google" class="btn red">Google-ით შესვლა</button>
+  </section>
+
+  <section id="denied" hidden class="panel narrow">
+    <h1>წვდომა არ არის</h1>
+    <p class="muted">ეს ანგარიში ggi-ზე ადმინი არ არის. შედი სხვა ანგარიშით.</p>
+  </section>
+
+  <section id="app" hidden>
+    <nav class="tabs" role="tablist">
+      <button type="button" role="tab" data-tab="episodes" aria-selected="true">ეპიზოდები</button>
+      <button type="button" role="tab" data-tab="guests" aria-selected="false">სტუმრები</button>
+      <button type="button" role="tab" data-tab="settings" aria-selected="false">ბმულები და ტექსტები</button>
+    </nav>
+
+    <!-- ── ეპიზოდები ── -->
+    <div data-pane="episodes">
+      <div class="head"><h2>ეპიზოდები</h2><button type="button" class="btn red" id="ep-new">+ ახალი ეპიზოდი</button></div>
+      <div id="ep-list" class="list"></div>
+
+      <form id="ep-form" class="panel" hidden>
+        <h2 id="ep-form-title">ეპიზოდი</h2>
+        <div class="cols">
+          <label>ნომერი<input name="number" type="number" min="0" step="1"></label>
+          <label>კატეგორია<select name="category"><option value="interview">ინტერვიუ</option><option value="chubometer">ჭუბომეტრი</option><option value="industry">ინდუსტრია</option></select></label>
+          <label>გამოსვლის თარიღი<input name="published_at" type="date" required></label>
+          <label>ხანგრძლივობა<input name="duration" placeholder="მაგ. 58 წთ"></label>
+        </div>
+        <label>სათაური *<input name="title" required maxlength="200"></label>
+        <label>სტუმარი<input name="guest" placeholder="მაგ. ლუკა კვირიკაშვილი, DASI Games"></label>
+        <label>აღწერა<textarea name="description" rows="4"></textarea></label>
+        <div class="cols">
+          <label>YouTube ბმული<input name="youtube_url" type="url" placeholder="https://www.youtube.com/watch?v=..."></label>
+          <label>Spotify ბმული<input name="spotify_url" type="url" placeholder="https://open.spotify.com/episode/..."></label>
+        </div>
+        <div class="cols chubo-only">
+          <label>თამაშის სახელი<input name="game_name"></label>
+          <label>ქულა (0–10)<input name="score" type="number" min="0" max="10" step="0.1"></label>
+        </div>
+        <fieldset class="img-field" data-field="thumbnail" data-folder="episodes">
+          <legend>თამბნეილი</legend>
+          <p class="muted small">თუ ცარიელია, YouTube-ის თამბნეილი ავტომატურად გამოჩნდება.</p>
+        </fieldset>
+        <label class="check"><input name="published" type="checkbox" checked> საიტზე ჩანს</label>
+        <div class="actions">
+          <button type="submit" class="btn red">შენახვა</button>
+          <button type="button" class="btn ghost" data-cancel>გაუქმება</button>
+          <span class="grow"></span>
+          <button type="button" class="btn danger" id="ep-delete" hidden>წაშლა</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- ── სტუმრები ── -->
+    <div data-pane="guests" hidden>
+      <div class="head"><h2>სტუმრები</h2><button type="button" class="btn red" id="g-new">+ ახალი სტუმარი</button></div>
+      <div id="g-list" class="list"></div>
+
+      <form id="g-form" class="panel" hidden>
+        <h2 id="g-form-title">სტუმარი</h2>
+        <div class="cols">
+          <label>სახელი *<input name="name" required maxlength="120"></label>
+          <label>სტუდია ან როლი<input name="role"></label>
+          <label>ბმული (არასავალდებულო)<input name="link" type="url"></label>
+          <label>რიგი<input name="sort" type="number" step="1" value="0"></label>
+        </div>
+        <fieldset class="img-field round" data-field="photo" data-folder="guests"><legend>ფოტო</legend></fieldset>
+        <div class="actions">
+          <button type="submit" class="btn red">შენახვა</button>
+          <button type="button" class="btn ghost" data-cancel>გაუქმება</button>
+          <span class="grow"></span>
+          <button type="button" class="btn danger" id="g-delete" hidden>წაშლა</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- ── პარამეტრები ── -->
+    <div data-pane="settings" hidden>
+      <form id="s-form" class="panel">
+        <h2>სოციალური ბმულები</h2>
+        <p class="muted small">ცარიელი ბმულის ღილაკი საიტზე არ ჩანს.</p>
+        <div class="cols">
+          <label>YouTube<input name="youtube" type="url"></label>
+          <label>Spotify<input name="spotify" type="url"></label>
+          <label>TikTok<input name="tiktok" type="url"></label>
+          <label>Facebook<input name="facebook" type="url"></label>
+          <label>Instagram<input name="instagram" type="url"></label>
+          <label>ელფოსტა (პარტნიორობა)<input name="email" type="email"></label>
+        </div>
+        <label>ახალი ეპიზოდის დრო (hero-ში)<input name="next_episode" placeholder="მაგ. ყოველ ხუთშაბათს, 20:00"></label>
+
+        <h2>წამყვანი</h2>
+        <label>სახელი<input name="host_name"></label>
+        <label>ბიოგრაფია<textarea name="host_bio" rows="4"></textarea></label>
+        <fieldset class="img-field" data-field="host_photo" data-folder="host"><legend>ფოტო</legend></fieldset>
+
+        <h2>მხარდამჭერი</h2>
+        <div class="cols">
+          <label>სახელი<input name="sponsor_name" placeholder="მაგ. MSI"></label>
+          <label>ბმული<input name="sponsor_url" type="url"></label>
+        </div>
+        <fieldset class="img-field contain" data-field="sponsor_logo" data-folder="sponsor"><legend>ლოგო</legend></fieldset>
+
+        <div class="actions"><button type="submit" class="btn red">შენახვა</button></div>
+      </form>
+    </div>
+  </section>
+</main>
+<script type="module" src="../js/admin.js"></script>
+</body>
+</html>

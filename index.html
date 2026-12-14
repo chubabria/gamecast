@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GameCast GEO — ქართული პოდკასტი თამაშების შექმნაზე</title>
+<meta name="description" content="ვსაუბრობთ გეიმინგის ინდუსტრიაზე, თამაშის შექმნის პროცესსა და მის გამოწვევებზე. ყოველ ეპიზოდში — სტუმარი, ვინც თამაშებს თავად ქმნის.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GameCast GEO">
+<meta property="og:description" content="ქართული პოდკასტი თამაშების შექმნაზე">
+<meta property="og:image" content="https://gamecast.ge/img/logo.png">
+<meta property="og:url" content="https://gamecast.ge/">
+<meta name="theme-color" content="#161614">
+<link rel="icon" type="image/png" href="img/mic-red.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://jqaqyqbsteggvbyxwzsz.supabase.co">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:ital,wght@0,300..900;1,300..900&family=Noto+Sans+Georgian:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="page">
+
+<header class="top">
+  <div class="wrap bar">
+    <a href="#top" aria-label="GameCast — მთავარი" class="brand"><img src="img/logo.png" alt="GameCast" width="98" height="60"></a>
+    <nav aria-label="მთავარი მენიუ" class="menu">
+      <a class="nav-link" href="#episodes" data-needs="episodes">ეპიზოდები</a>
+      <a class="nav-link" href="#chubometer">ჭუბომეტრი</a>
+      <a class="nav-link" href="#guests" data-needs="guests">სტუმრები</a>
+      <a class="nav-link" href="#about">ჩვენ შესახებ</a>
+      <a class="nav-link" href="#partners">პარტნიორობა</a>
+    </nav>
+    <a class="btn btn-red btn-sm" href="#subscribe">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="5"/></svg>
+      გამოიწერე
+    </a>
+  </div>
+</header>
+
+<main>
+<section id="top" class="pat-dark hero">
+  <div class="wrap hero-in">
+    <div class="hero-text">
+      <p class="kicker">ქართული პოდკასტი თამაშების შექმნაზე</p>
+      <h1>თამაში მეტია, ვიდრე გართობა</h1>
+      <p class="lead">ვსაუბრობთ გეიმინგის ინდუსტრიაზე, თამაშის შექმნის პროცესსა და მის გამოწვევებზე. ყოველ ეპიზოდში — სტუმარი, ვინც თამაშებს თავად ქმნის.</p>
+      <div class="row">
+        <a class="btn btn-red btn-lg" data-link="youtube" hidden target="_blank" rel="noopener">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg>
+          უყურე YouTube-ზე
+        </a>
+        <a class="btn btn-ghost btn-lg" data-link="spotify" hidden target="_blank" rel="noopener">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2z"/><path d="M3 15a2 2 0 0 0 2 2h1v-5H5a2 2 0 0 0-2 2z"/></svg>
+          მოუსმინე Spotify-ზე
+        </a>
+      </div>
+      <p class="muted small" id="next-episode" hidden></p>
+    </div>
+    <div class="hero-art"><img src="img/logo.png" alt="GameCast ლოგო" width="520" height="326"></div>
+  </div>
+</section>
+
+<section id="latest" class="wrap sec" hidden>
+  <div class="sec-head"><img src="img/mic-red.png" alt="" class="mic"><h2>ბოლო ეპიზოდი</h2></div>
+  <div class="latest card-a">
+    <a class="cover cover-lg" id="latest-cover"></a>
+    <div class="latest-text">
+      <p class="kicker-sm" id="latest-meta"></p>
+      <h3 class="h-lg" id="latest-title"></h3>
+      <p class="strong" id="latest-guest"></p>
+      <p class="soft pre" id="latest-desc"></p>
+      <div class="row">
+        <a class="btn btn-red" id="latest-yt" target="_blank" rel="noopener" hidden>
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg>
+          ყურება
+        </a>
+        <a class="btn btn-ghost btn-dim" id="latest-sp" target="_blank" rel="noopener" hidden>
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2z"/><path d="M3 15a2 2 0 0 0 2 2h1v-5H5a2 2 0 0 0-2 2z"/></svg>
+          მოსმენა
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="episodes" class="wrap sec" hidden>
+  <div class="sec-head between">
+    <div class="sec-head"><img src="img/mic-red.png" alt="" class="mic"><h2>ეპიზოდები</h2></div>
+    <div role="group" aria-label="კატეგორიები" class="chips" id="chips">
+      <button type="button" class="chip" data-cat="" aria-pressed="true">ყველა</button>
+      <button type="button" class="chip" data-cat="interview" aria-pressed="false">ინტერვიუ</button>
+      <button type="button" class="chip" data-cat="chubometer" aria-pressed="false">ჭუბომეტრი</button>
+      <button type="button" class="chip" data-cat="industry" aria-pressed="false">ინდუსტრია</button>
+    </div>
+  </div>
+  <div class="grid" id="episode-grid"></div>
+  <p class="soft" id="episodes-empty" hidden>ამ კატეგორიაში ეპიზოდი ჯერ არ არის.</p>
+  <div class="center" id="more-wrap" hidden>
+    <button type="button" class="btn btn-ghost" id="more">ყველა ეპიზოდი
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+    </button>
+  </div>
+</section>
+
+<section id="chubometer" class="pat-red band">
+  <div class="wrap band-in">
+    <div class="band-text">
+      <p class="kicker dark">თამაშების მიმოხილვა</p>
+      <h2 class="h-xl">ჭუბომეტრი</h2>
+      <p class="dark-lead">ჩვენი შეფასების სისტემა ახალ თამაშებზე. ვთამაშობთ, ვკამათობთ და ბოლოს ქულას ვწერთ.</p>
+      <div><a class="btn btn-dark" href="#episodes" data-filter="chubometer" id="chubo-all" hidden>ყველა შეფასება
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a></div>
+    </div>
+    <div class="score-card" id="score-card" hidden>
+      <a class="cover cover-wide" id="score-cover"></a>
+      <div class="score-row">
+        <div><p class="muted small">ბოლო შეფასება</p><p class="h-md" id="score-game"></p></div>
+        <div class="score"><span class="score-n" id="score-n"></span><span class="score-of">/10</span></div>
+      </div>
+      <div class="meter" aria-hidden="true" id="meter"></div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="wrap sec">
+  <div class="sec-head"><img src="img/mic-red.png" alt="" class="mic"><h2>რაზე ვსაუბრობთ</h2></div>
+  <p class="intro">GameCast-ში თამაშები განხილვის, ანალიზისა და ახალი იდეების წყაროა. ოთხი თემა, რომელსაც ყველა ეპიზოდი ეხება:</p>
+  <div class="grid4">
+    <div class="topic"><span class="num" style="color:#EF3F40">01</span><h3>ინდუსტრია</h3><p>როგორ მუშაობს გეიმინგის ბაზარი — მსოფლიოში და საქართველოში.</p></div>
+    <div class="topic"><span class="num" style="color:#F15B2A">02</span><h3>შექმნის პროცესი</h3><p>პირველი იდეიდან გამოშვებამდე: დიზაინი, კოდი, არტი და ტესტირება.</p></div>
+    <div class="topic"><span class="num" style="color:#F7A42A">03</span><h3>გამოწვევები</h3><p>ისტორიები, რომლებიც ტრეილერში არასდროს ხვდება.</p></div>
+    <div class="topic"><span class="num">04</span><h3>ტრენდები</h3><p>ახალი ტექნოლოგიები, ჟანრები და ის, რაც ინდუსტრიას ცვლის.</p></div>
+  </div>
+</section>
+
+<section id="guests" class="wrap sec" hidden>
+  <div class="sec-head"><img src="img/mic-red.png" alt="" class="mic"><h2>სტუმრები</h2></div>
+  <p class="intro">დეველოპერები, კრეატიული დირექტორები, არტისტები და პროგრამისტები, რომლებიც თავიანთ გამოცდილებას გვიზიარებენ.</p>
+  <div class="grid4" id="guest-grid"></div>
+</section>
+
+<section id="partners" class="wrap sec partners">
+  <div class="host card-a" id="host" hidden>
+    <div class="host-photo" id="host-photo"></div>
+    <div class="host-text">
+      <p class="kicker-sm">წამყვანი</p>
+      <h2 class="h-lg" id="host-name"></h2>
+      <p class="soft pre" id="host-bio"></p>
+    </div>
+  </div>
+  <div class="sponsor card-b">
+    <p class="kicker-sm">მხარდამჭერი</p>
+    <a class="sponsor-logo" id="sponsor-logo" target="_blank" rel="noopener" hidden></a>
+    <p class="soft">გინდა, შენი ბრენდიც GameCast-ის აუდიტორიამ გაიცნოს? დაგვიკავშირდი.</p>
+    <a class="btn btn-ghost self-start" data-link="email" hidden>
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+      პარტნიორობა
+    </a>
+  </div>
+</section>
+
+<section id="subscribe" class="pat-orange band">
+  <div class="wrap sub-in">
+    <img src="img/mic-white.png" alt="" width="56">
+    <h2 class="h-sub">გამოიწერე და ახალ ეპიზოდს არ გამოტოვებ</h2>
+    <div class="row center">
+      <a class="btn btn-dark" data-link="youtube" hidden target="_blank" rel="noopener">YouTube</a>
+      <a class="btn btn-dark" data-link="spotify" hidden target="_blank" rel="noopener">Spotify</a>
+      <a class="btn btn-dark" data-link="tiktok" hidden target="_blank" rel="noopener">TikTok</a>
+      <a class="btn btn-dark" data-link="facebook" hidden target="_blank" rel="noopener">Facebook</a>
+      <a class="btn btn-dark" data-link="instagram" hidden target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <img src="img/logo.png" alt="GameCast" width="83" height="52">
+    <nav aria-label="ქვედა მენიუ" class="menu small-menu">
+      <a class="nav-link" href="#episodes" data-needs="episodes">ეპიზოდები</a>
+      <a class="nav-link" href="#chubometer">ჭუბომეტრი</a>
+      <a class="nav-link" href="#guests" data-needs="guests">სტუმრები</a>
+      <a class="nav-link" href="#partners">პარტნიორობა</a>
+    </nav>
+    <p class="muted small">© <span id="year">2026</span> GameCast GEO</p>
+  </div>
+</footer>
+
+</div>
+<script type="module" src="js/site.js"></script>
+</body>
+</html>

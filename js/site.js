@@ -164,6 +164,32 @@ function renderGuests(gs) {
   }));
 }
 
+// ── სიახლეები ──
+// ggi.ge-ის საჯარო ფაილიდან; სრული ტექსტი იქვე იხსნება. თუ ფაილი მიუწვდომელია, ბლოკი დამალული რჩება.
+const GGI_NEWS = 'https://ggi.ge/news/';
+const NEWS_COUNT = 3;
+const MONTHS = ['იანვარი', 'თებერვალი', 'მარტი', 'აპრილი', 'მაისი', 'ივნისი', 'ივლისი', 'აგვისტო', 'სექტემბერი', 'ოქტომბერი', 'ნოემბერი', 'დეკემბერი'];
+
+async function loadNews() {
+  const r = await fetch(`${GGI_NEWS}slides.json`);
+  if (!r.ok) throw new Error(`${r.status} ggi news`);
+  const { news } = await r.json();
+  const latest = Object.entries(news)
+    .filter(([, n]) => n.title && n.date)
+    .sort(([, a], [, b]) => b.date.localeCompare(a.date))
+    .slice(0, NEWS_COUNT);
+  if (!latest.length) return;
+  $('news-grid').replaceChildren(...latest.map(([id, n]) => {
+    const [, m, d] = n.date.split('-').map(Number);
+    return el('a', { class: 'news', href: `${GGI_NEWS}${encodeURIComponent(id)}/`, target: '_blank', rel: 'noopener' },
+      el('p', { class: 'meta', text: `${d} ${MONTHS[m - 1]}` }),
+      el('h3', { text: n.title }),
+      n.summary ? el('p', { class: 'sub', text: n.summary }) : null);
+  }));
+  $('news').hidden = false;
+}
+loadNews().catch((e) => console.warn(e));
+
 // ── ღილაკები ──
 document.getElementById('chips').addEventListener('click', (e) => {
   const b = e.target.closest('.chip');

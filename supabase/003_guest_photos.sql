@@ -7,7 +7,9 @@ from (values
 ('გიორგი აბელაშვილი','giorgi-abelashvili'),
 ('გიორგი შელეგია','giorgi-shelegia'),
 ('გიორგი ჩიტიძე','giorgi-chitidze'),
-('გიორგი ჭყრუნიშვილი','giorgi-chkrunishvili')
+('გიორგი ჭყრუნიშვილი','giorgi-chkrunishvili'),
+('შალვა ინაშვილი','shalva-inashvili'),
+('მერაბი გიგნაძე','merabi-gignadze')
 ) as p(name, file)
 where g.name = p.name and coalesce(g.photo, '') = ''
 returning g.name, g.photo;

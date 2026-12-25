@@ -237,6 +237,40 @@ $('g-delete').addEventListener('click', async () => {
   loadGuests();
 });
 
+// ── მოთხოვნები ──
+const KINDS = { recording: 'ეპიზოდის ჩაწერა', partnership: 'პარტნიორობა', other: 'სხვა' };
+let requests = [];
+
+async function loadRequests() {
+  const { data, error } = await sb.from('gc_requests').select('*').order('created_at', { ascending: false });
+  if (error) return status(`მოთხოვნები ვერ ჩაიტვირთა: ${error.message}`, 'err');
+  requests = data;
+  const open = data.filter((r) => !r.done).length;
+  $('r-count').textContent = String(open);
+  $('r-count').hidden = open === 0;
+  $('r-list').replaceChildren(...(data.length ? data.map((r) => el('div', { class: `req-item${r.done ? ' done' : ''}` },
+    el('b', { text: r.org ? `${r.name}, ${r.org}` : r.name }),
+    el('span', { class: 'muted small', text: `${KINDS[r.kind]} · ${new Date(r.created_at).toLocaleString('ka-GE', { dateStyle: 'medium', timeStyle: 'short' })}` }),
+    el('p', { text: r.message }),
+    el('div', { class: 'actions' },
+      el('a', { class: 'btn small', href: `mailto:${encodeURIComponent(r.contact)}?subject=${encodeURIComponent('GameCast')}`, text: r.contact }),
+      el('button', { type: 'button', class: 'btn small ghost', 'data-done': r.id, text: r.done ? 'ახლად მონიშვნა' : 'დამუშავდა' }),
+      el('span', { class: 'grow' }),
+      el('button', { type: 'button', class: 'btn small danger', 'data-del': r.id, text: 'წაშლა' }))))
+    : [el('p', { class: 'muted', text: 'მოთხოვნა ჯერ არ მოსულა.' })]));
+}
+
+$('r-list').addEventListener('click', async (e) => {
+  const { done, del } = e.target.closest('button')?.dataset || {};
+  const r = requests.find((x) => x.id === (done || del));
+  if (!r || (del && !confirm(`წავშალო მოთხოვნა: ${r.name}? ამას ვეღარ დააბრუნებ.`))) return;
+  const { error } = del
+    ? await sb.from('gc_requests').delete().eq('id', r.id)
+    : await sb.from('gc_requests').update({ done: !r.done }).eq('id', r.id);
+  if (error) return status(`ვერ მოხერხდა: ${error.message}`, 'err');
+  loadRequests();
+});
+
 // ── პარამეტრები ──
 const sForm = $('s-form');
 async function loadSettings() {
@@ -267,6 +301,6 @@ async function start() {
   if (error) return status(`უფლების შემოწმება ვერ მოხერხდა: ${error.message}`, 'err');
   if ((rank ?? 0) < 2) { $('denied').hidden = false; return; }
   $('app').hidden = false;
-  await Promise.all([loadEpisodes(), loadGuests(), loadSettings()]);
+  await Promise.all([loadEpisodes(), loadGuests(), loadRequests(), loadSettings()]);
 }
 start();

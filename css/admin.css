@@ -53,3 +53,9 @@ legend { color: var(--soft); font-size: 14px; padding: 0 6px; }
 .contain .img-prev img { object-fit: contain; }
 .img-ctrl { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 200px; }
 .img-ctrl .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.count { display: inline-block; margin-left: 8px; min-width: 22px; padding: 0 6px; border-radius: 999px; background: var(--red); color: #fff; font-size: 13px; text-align: center; }
+.req-item { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; overflow-wrap: anywhere; }
+.req-item p { margin: 6px 0 0; white-space: pre-line; }
+.req-item.done { opacity: .55; }
+.req-item a.btn { display: inline-flex; align-items: center; text-decoration: none; }

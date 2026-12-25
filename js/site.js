@@ -55,6 +55,7 @@ function applySettings(s) {
     const key = a.dataset.link;
     const v = s[key];
     setLink(a, key === 'email' ? (v ? `mailto:${v}` : '') : v);
+    if (v && 'showAddress' in a.dataset) a.textContent = v;
   }
   const next = $('next-episode');
   next.textContent = s.next_episode ? `ახალი ეპიზოდი: ${s.next_episode}` : '';
@@ -197,6 +198,44 @@ document.getElementById('chips').addEventListener('click', (e) => {
 });
 $('more').addEventListener('click', () => { open = true; renderGrid(); });
 $('chubo-all').addEventListener('click', () => setCat('chubometer'));
+// ── ჩაწერის მოთხოვნა ──
+const reqForm = $('req-form');
+for (const a of document.querySelectorAll('[data-req]')) {
+  a.addEventListener('click', () => { reqForm.elements.kind.value = a.dataset.req; });
+}
+function reqStatus(msg, ok) {
+  const s = $('req-status');
+  s.textContent = msg;
+  s.classList.toggle('ok', ok);
+  s.hidden = !msg;
+}
+reqForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = reqForm.elements;
+  const done = () => { reqForm.reset(); reqStatus('მივიღეთ, მადლობა! პასუხს ელფოსტაზე მოგწერთ.', true); };
+  if (f.website.value) return done(); // ხაფანგი: ადამიანი ამ ველს ვერ ხედავს
+  const btn = reqForm.querySelector('[type="submit"]');
+  btn.disabled = true;
+  reqStatus('', false);
+  try {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/gc_send_request`, {
+      method: 'POST',
+      headers: { apikey: SUPABASE_KEY, 'content-type': 'application/json' },
+      body: JSON.stringify({
+        p_kind: f.kind.value, p_name: f.name.value, p_org: f.org.value,
+        p_contact: f.contact.value, p_message: f.message.value,
+      }),
+    });
+    if (!r.ok) throw new Error(`${r.status} request`);
+    const res = await r.json();
+    if (res === 'ok') done();
+    else if (res === 'busy') reqStatus('ახლა ბევრი მოთხოვნა მოვიდა. სცადე ერთ საათში.', false);
+    else reqStatus('შეამოწმე ველები: ელფოსტა სწორად უნდა ეწეროს, ტექსტი კი მინიმუმ 10 სიმბოლო იყოს.', false);
+  } catch (err) {
+    console.warn(err);
+    reqStatus('ვერ გაიგზავნა. შეამოწმე ინტერნეტი და სცადე თავიდან.', false);
+  } finally { btn.disabled = false; }
+});
 $('year').textContent = String(new Date().getFullYear());
 
 // ჯერ ყველა ბლოკი დამალულია, ვიდრე მონაცემი არ მოვა.

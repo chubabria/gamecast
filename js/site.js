@@ -25,6 +25,18 @@ function setLink(a, href) {
   if (href) { a.href = href; a.hidden = false; } else a.hidden = true;
 }
 
+// ტექსტი ბმულებით: [სახელი](https://მისამართი). დანარჩენი უბრალო ტექსტად რჩება, HTML არ სრულდება.
+function richText(text) {
+  const out = [];
+  let at = 0;
+  for (const m of text.matchAll(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g)) {
+    out.push(text.slice(at, m.index), el('a', { href: m[2], target: '_blank', rel: 'noopener', text: m[1] }));
+    at = m.index + m[0].length;
+  }
+  out.push(text.slice(at));
+  return out;
+}
+
 function fillCover(box, ep) {
   box.replaceChildren();
   const src = coverOf(ep);
@@ -64,7 +76,7 @@ function applySettings(s) {
   if (s.host_name || s.host_bio) {
     $('host').hidden = false;
     $('host-name').textContent = s.host_name || '';
-    $('host-bio').textContent = s.host_bio || '';
+    $('host-bio').replaceChildren(...richText(s.host_bio || ''));
     const ph = $('host-photo');
     ph.replaceChildren();
     if (s.host_photo) ph.append(el('img', { src: s.host_photo, alt: s.host_name || 'წამყვანი' }));

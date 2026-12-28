@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" data-l="en">
+<head>
+<meta charset="utf-8">
+<title>David Chubabria</title>
+<meta name="description" content="David Chubabria: game designer, founder of Anti-Gaming Studio, host of GameCast and organiser in the Georgian game development community.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://gamecast.ge/david/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="David Chubabria">
+<meta property="og:description" content="Game designer, founder of Anti-Gaming Studio, host of GameCast.">
+<meta property="og:url" content="https://gamecast.ge/david/">
+<meta property="og:image" content="https://gamecast.ge/david/img/david.jpg">
+<meta name="theme-color" content="#ff3b3b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff3b3b' d='M0 0h32v32H0z'/%3E%3Cpath fill='%230d0d0f' d='M9 7h7a9 9 0 0 1 0 18H9zm5 5v8h2a4 4 0 0 0 0-8z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wdth,wght@62.5..100,400..900&family=Space+Grotesk:wght@400..700&display=swap">
+<style>
+:root{color-scheme:light dark;--red:#ff3b3b;--black:#0d0d0f;--paper:#f3f1ec;--bg:light-dark(#f3f1ec,#141416);--ink:light-dark(#0d0d0f,#f3f1ec);--soft:light-dark(#54514c,#b5b1a9);--line:light-dark(#0d0d0f33,#f3f1ec33);--link:light-dark(#b80f1a,#ff7a75)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Space Grotesk","Noto Sans Georgian",system-ui,sans-serif;overflow-x:clip}
+html[data-l=en] [lang=ka],html[data-l=ka] [lang=en]{display:none}
+img{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+h1,h2,h3{margin:0;line-height:1.05;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,52px)}h3{font-size:22px;line-height:1.2}
+html[data-l=ka] :is(h1,h2,h3){font-family:"Noto Sans Georgian",sans-serif;font-weight:900;font-stretch:62.5%;letter-spacing:0;line-height:1.15;text-transform:uppercase}
+p{margin:0;max-width:66ch}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+nav{position:sticky;top:0;z-index:5;background:var(--black);color:var(--paper);display:flex;align-items:center;gap:4px 20px;padding:0 max(5vw,16px)}
+nav div{display:flex;gap:20px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;font-size:15px;line-height:52px;white-space:nowrap}nav a:hover{text-decoration:underline}
+nav button{font:700 15px "Space Grotesk","Noto Sans Georgian",sans-serif;background:var(--red);color:var(--black);border:0;height:44px;padding:0 14px;cursor:pointer;white-space:nowrap}
+.hero{background:var(--red);color:var(--black);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.hero>div{padding:clamp(36px,6vw,88px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:24px}
+.hero h1{font-size:clamp(46px,8.4vw,120px);line-height:.92}
+.hero p{font-size:clamp(19px,2vw,25px);line-height:1.35;font-weight:500;max-width:30em}
+.hero img{width:100%;height:100%;max-height:720px;object-fit:cover;object-position:50% 20%}
+.go{display:flex;flex-wrap:wrap;gap:12px}
+.go a{background:var(--black);color:var(--paper);text-decoration:none;font-weight:600;padding:12px 18px;min-height:44px}
+.go a+a{background:none;color:var(--black);box-shadow:inset 0 0 0 2px var(--black)}
+.games{background:var(--black);color:var(--paper)}
+.games .in{display:grid;gap:clamp(28px,4vw,52px)}
+.games p{color:#cfcbc3}
+.top{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:end}
+.top img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.top>div,.g div{display:grid;gap:10px;align-content:start}
+.top h3{font-size:clamp(28px,3.4vw,44px);line-height:1.05}
+.st{color:var(--red)!important;font-weight:600;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:36px 24px}
+.g{display:grid;gap:14px;align-content:start;grid-column:span 2}.g:nth-child(-n+2){grid-column:span 3}
+.g img{width:100%;aspect-ratio:16/9;object-fit:cover}.g [src*=scrap]{object-position:50% 12%}
+.g p{font-size:16px}
+.board{border-top:1px solid #f3f1ec44;padding-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:12px 44px}
+.com .in{display:grid;gap:clamp(28px,4vw,52px)}
+.pl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}
+.pl article{border-top:3px solid var(--ink);padding:18px 0 34px;display:grid;gap:8px;align-content:start}
+.pl b{font-size:clamp(44px,6vw,76px);line-height:1;letter-spacing:-.03em;font-weight:700}
+.pl h3+p,.soft{color:var(--soft)}
+.cast{background:var(--red);color:var(--black)}
+.cast .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px 56px}
+.cast .in>div{display:grid;gap:18px;align-content:start}
+.cast ol{list-style:none;margin:0;padding:0}
+.cast li{border-top:1px solid #0d0d0f66}
+.cast li a{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:4px 20px;padding:14px 0;text-decoration:none}
+.cast li a:hover strong{text-decoration:underline}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 56px}
+.two>div{display:grid;gap:20px;align-content:start}
+dl{margin:0}dl div{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:7em minmax(0,1fr);gap:4px 18px}
+dt{font-weight:700}dd{margin:0}dd a{color:var(--link)}
+.work{border-top:1px solid var(--line)}
+.work .in{display:grid;gap:32px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:4px 32px;align-items:center;border-top:1px solid var(--line);padding:12px 0}
+.row span span{color:var(--soft)}
+.bar{height:22px;background:light-dark(#0d0d0f14,#f3f1ec1a);position:relative}
+.bar i{position:absolute;inset-block:0;background:var(--ink)}.now .bar i{background:var(--red)}
+.ax{border:0;padding:0;color:var(--soft);font-size:14px}.ax div{position:relative;height:24px}.ax div span{position:absolute;color:var(--soft)}
+footer{background:var(--black);color:var(--paper)}
+footer .in{display:grid;gap:28px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0 32px}
+footer li a{display:block;border-top:1px solid #f3f1ec55;padding:14px 0;font-weight:600;font-size:19px;text-decoration:none}footer li a:hover{color:var(--red)}
+footer small{color:#b5b1a9;font-size:14px}
+@media(max-width:760px){.hero,.top,.board,.cast .in,.two{grid-template-columns:minmax(0,1fr)}.hero img{max-height:460px}.g,.g:nth-child(-n+2){grid-column:span 6}.row{grid-template-columns:minmax(0,1fr)}.ax>span{display:none}}
+@media(max-width:520px){.pl,.cast li a{grid-template-columns:minmax(0,1fr)}dl div{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div>
+<a href="#games"><span lang="en">Games</span><span lang="ka">თამაშები</span></a>
+<a href="#community"><span lang="en">Community</span><span lang="ka">ქომუნითი</span></a>
+<a href="#gamecast">GameCast</a>
+<a href="#teaching"><span lang="en">Teaching</span><span lang="ka">სწავლება</span></a>
+<a href="#work"><span lang="en">Work</span><span lang="ka">გამოცდილება</span></a>
+<a href="#contact"><span lang="en">Contact</span><span lang="ka">კონტაქტი</span></a>
+</div><button id="lang" type="button"><span lang="en">ქართულად</span><span lang="ka">English</span></button></nav>
+
+<header class="hero">
+<div>
+<h1><span lang="en">David Chubabria</span><span lang="ka">დავით ჭუბაბრია</span></h1>
+<p><span lang="en">I design games in Tbilisi, run Anti-Gaming Studio, and look after some of the places where Georgian game developers meet. Most people here call me Chuba.</span><span lang="ka">თბილისში თამაშებს ვქმნი, ვხელმძღვანელობ Anti-Gaming Studio-ს და ვუძღვები რამდენიმე სივრცეს, სადაც ქართველი დეველოპერები ხვდებიან ერთმანეთს. უმეტესობა ჭუბას მეძახის.</span></p>
+<div class="go"><a href="#games"><span lang="en">See the games</span><span lang="ka">ნახე თამაშები</span></a><a href="#contact"><span lang="en">Get in touch</span><span lang="ka">დამიკავშირდი</span></a></div>
+</div>
+<img src="img/david.jpg" alt="David Chubabria" width="538" height="658">
+</header>
+
+<section class="band games" id="games"><div class="in">
+<h2><span lang="en">Games you can try</span><span lang="ka">თამაშები, რომლებსაც მოსინჯავ</span></h2>
+<div class="top">
+<a href="https://store.steampowered.com/app/3713680/"><img src="img/plague-doctor.jpg" alt="Plague Doctor VS The Profane: boss arena" width="1600" height="900"></a>
+<div>
+<h3>Plague Doctor VS The Profane</h3>
+<p class="st"><span lang="en">In development, playtest sign-up open on Steam</span><span lang="ka">მზადდება, ფლეიტესტზე ჩაწერა Steam-ზე ღიაა</span></p>
+<p><span lang="en">An isometric hack-and-slash where you kill a boss and then wear its body. It started as a 48-hour game jam entry that took second place, and is now the studio’s first Steam release.</span><span lang="ka">იზომეტრიული hack-and-slash: კლავ ბოსს და მერე მის სხეულს ირგებ. დაიწყო 48-საათიან გეიმ-ჯემზე, სადაც მეორე ადგილი აიღო, ახლა კი სტუდიის პირველი Steam-თამაშია.</span></p>
+<p><a href="https://store.steampowered.com/app/3713680/"><span lang="en">Steam page</span><span lang="ka">Steam-ის გვერდი</span></a></p>
+</div></div>
+<div class="grid">
+<article class="g"><a href="https://chubabria.itch.io/scrap-inspector"><img src="img/scrap-inspector.jpg" alt="Scrap Inspector" loading="lazy"></a><div><h3><a href="https://chubabria.itch.io/scrap-inspector">Scrap Inspector</a></h3><p class="st"><span lang="en">Personal project, free Windows playtest</span><span lang="ka">პირადი პროექტი, უფასო ფლეიტესტი Windows-ზე</span></p><p><span lang="en">You buy salvage from strangers and work out who is lying while radiation rises. The game design is all mine.</span><span lang="ka">უცნობებისგან ჯართს ყიდულობ და არკვევ, ვინ გატყუებს, სანამ რადიაცია იმატებს. გეიმდიზაინი მთლიანად ჩემია.</span></p></div></article>
+<article class="g"><a href="https://chubabria.itch.io/theyshowcase"><img src="img/they.jpg" alt="They" loading="lazy"></a><div><h3><a href="https://chubabria.itch.io/theyshowcase">They</a></h3><p class="st"><span lang="en">Released, free</span><span lang="ka">გამოსულია, უფასოა</span></p><p><span lang="en">A 20 to 30 minute horror puzzle aboard an alien ship. No map, no combat, and one very suspicious cat.</span><span lang="ka">20–30-წუთიანი ჰორორ-თავსატეხი უცხოპლანეტელების ხომალდზე. არც რუკაა, არც ბრძოლა, სამაგიეროდ არის ერთი ძალიან საეჭვო კატა.</span></p></div></article>
+<article class="g"><a href="https://chubabria.itch.io/hellven-dual-world-puzzle"><img src="img/hellven.jpg" alt="Hellven" loading="lazy"></a><div><h3><a href="https://chubabria.itch.io/hellven-dual-world-puzzle">Hellven</a></h3><p class="st"><span lang="en">Released, made in a game jam</span><span lang="ka">გამოსულია, გეიმ-ჯემზე შეიქმნა</span></p><p><span lang="en">A hard 2D platformer where you flip between Heaven and Hell to get through.</span><span lang="ka">რთული 2D პლატფორმერი: გზის გასავლელად სამოთხესა და ჯოჯოხეთს შორის ერთვები.</span></p></div></article>
+<article class="g"><a href="https://chubabria.itch.io/sunrise"><img src="img/sunrise.jpg" alt="Sunrise" loading="lazy"></a><div><h3><a href="https://chubabria.itch.io/sunrise">Sunrise</a></h3><p class="st"><span lang="en">Prototype, development paused</span><span lang="ka">პროტოტიპი, შეჩერებულია</span></p><p><span lang="en">Sunlight kills. You stack ruins with a magnetic glove to build your own shadows.</span><span lang="ka">მზე კლავს. ნანგრევებს მაგნიტური ხელთათმანით აწყობ და საკუთარ ჩრდილს აშენებ.</span></p></div></article>
+<article class="g"><a href="https://chubabria.itch.io/agslaundry-defender"><img src="img/laundry-defender.jpg" alt="Laundry Defender" loading="lazy"></a><div><h3><a href="https://chubabria.itch.io/agslaundry-defender">Laundry Defender</a></h3><p class="st"><span lang="en">Released</span><span lang="ka">გამოსულია</span></p><p><span lang="en">An arcade shooter about protecting clean washing from the neighbours’ bubbles.</span><span lang="ka">არკადული შუტერი: გარეცხილ სარეცხს მეზობლების ბუშტებისგან იცავ.</span></p></div></article>
+</div>
+<div class="board"><h3><span lang="en">And on the table</span><span lang="ka">და მაგიდაზე</span></h3>
+<p><span lang="en"><a href="https://corners.ge/product/bebos-atelie/">Grandma’s Atelier</a>, the studio’s pocket card game about rival grandmothers opening a sewing atelier, is sold at Board Games Corner in Georgia. Danatovari, an economic board game about Georgia in the 1990s and 2000s, is based on an idea by Levan Bard Mikeladze.</span><span lang="ka"><a href="https://corners.ge/product/bebos-atelie/">ბებოს ატელიე</a>, სტუდიის ჯიბის თამაში ბებოებზე, რომლებიც ატელიეს გახსნას ერთმანეთს ასწრებენ, Board Games Corner-ში იყიდება. „დანატოვარი“ ეკონომიკური სამაგიდო თამაშია 90-იანების და 2000-იანების საქართველოზე; იდეის ავტორია ლევან ბარდ მიქელაძე.</span></p></div>
+<p><span lang="en">Plague Doctor, They, Hellven, Sunrise and Laundry Defender are team work by Anti-Gaming Studio, which I founded and where I work as game designer.</span><span lang="ka">Plague Doctor, They, Hellven, Sunrise და Laundry Defender Anti-Gaming Studio-ს გუნდური ნამუშევრებია. სტუდია მე დავაფუძნე და გეიმდიზაინერად ვმუშაობ.</span></p>
+</div></section>
+
+<section class="band com" id="community"><div class="in">
+<h2><span lang="en">Where Georgian developers meet</span><span lang="ka">სად იკრიბებიან ქართველი დეველოპერები</span></h2>
+<div class="pl">
+<article><b>4.7K</b><h3><a href="https://www.facebook.com/groups/GeorgianGameIndustry"><span lang="en">Georgian Game Industry group</span><span lang="ka">ჯგუფი „საქართველოს თამაშების ინდუსტრია“</span></a></h3><p><span lang="en">Members of the public Facebook group I administer. People post builds, look for teammates and ask for blunt feedback.</span><span lang="ka">წევრი ჰყავს საჯარო Facebook-ჯგუფს, რომლის ადმინიც ვარ. აქ დებენ ბილდებს, ეძებენ გუნდს და ითხოვენ პირდაპირ კრიტიკას.</span></p></article>
+<article><b>123</b><h3><a href="https://ggi.ge/">GGI, ggi.ge</a></h3><p><span lang="en">Games from 46 studios in the open catalogue I started. It also carries news, jobs, open playtests and free help finding a publisher.</span><span lang="ka">თამაში და 46 სტუდია იმ ღია კატალოგში, რომელიც მე წამოვიწყე. იქვეა სიახლეები, ვაკანსიები, ღია ტესტები და უფასო დახმარება გამომცემლის პოვნაში.</span></p></article>
+<article><b>9</b><h3><a href="https://gamecast.ge/">GameCast GEO</a></h3><p><span lang="en">Georgian developers interviewed so far on the podcast I created, edit and host.</span><span lang="ka">ქართველი დეველოპერი უკვე მყავდა სტუმრად პოდკასტში, რომელიც მე შევქმენი, ვამონტაჟებ და მიმყავს.</span></p></article>
+<article><b>2026</b><h3>Game Nations</h3><p><span lang="en">The year I became chapter chair for Georgia. The job is to connect local talent with international opportunities.</span><span lang="ka">წელს გავხდი საქართველოს წარმომადგენლობის ხელმძღვანელი. საქმე ადგილობრივი ნიჭის საერთაშორისო შესაძლებლობებთან დაკავშირებაა.</span></p></article>
+</div>
+<p class="soft"><span lang="en">Counts checked on 26 December 2026.</span><span lang="ka">რიცხვები შემოწმებულია 2026 წლის 26 დეკემბერს.</span></p>
+</div></section>
+
+<section class="band cast" id="gamecast"><div class="in">
+<div><h2>GameCast</h2><p><span lang="en">Long, honest conversations in Georgian about how games really get made: lost money, unusual ports, and the way into a big studio.</span><span lang="ka">გრძელი, გულახდილი საუბრები იმაზე, როგორ იქმნება თამაშები სინამდვილეში: დაკარგულ ფულზე, უცნაურ პორტებზე და დიდ სტუდიაში მოხვედრაზე.</span></p><p><a href="https://www.youtube.com/@GameCastgeo">YouTube</a> · <a href="https://open.spotify.com/show/5zpH5pU8wF6arpXf7c9HRi">Spotify</a></p></div>
+<ol>
+<li><a href="https://www.youtube.com/watch?v=gcPJPs-h25Y"><strong><span lang="en">Why kill a game before it succeeds?</span><span lang="ka">რატომ უნდა „მოკლა“ თამაში წარმატებამდე?</span></strong><span><span lang="en">Luka Kvirikashvili, DASI Games</span><span lang="ka">ლუკა კვირიკაშვილი, DASI Games</span></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=XUdsS034aGg"><strong><span lang="en">Porting, reverse engineering and Beso’s Shawarma</span><span lang="ka">პორტირება, რევერს ინჟინერინგი და „ბესოს შაურმა“</span></strong><span><span lang="en">Iakob Janiashvili</span><span lang="ka">იაკობ ჯანიაშვილი</span></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=S4agqiUd5d8"><strong><span lang="en">A FIFA rival and the trouble with Unreal Engine</span><span lang="ka">FIFA-ს კონკურენტი და Unreal Engine-ის პრობლემები</span></strong><span><span lang="en">Giorgi Koridze, UFL tech artist</span><span lang="ka">გიორგი ქორიძე, UFL Tech Artist</span></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=Om-MeDb93lA"><strong><span lang="en">Hitman Sniper, Tomb Raider, Drift King and Georgian game dev</span><span lang="ka">Hitman Sniper, Tomb Raider, Drift King და ქართული Game Dev</span></strong><span><span lang="en">Giorgi Abelashvili</span><span lang="ka">გიორგი აბელაშვილი</span></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=F9Qv_07rJ1o"><strong><span lang="en">How did a Georgian developer end up on Tomb Raider?</span><span lang="ka">როგორ მოხვდა ქართველი დეველოპერი Tomb Raider-ში?</span></strong><span><span lang="en">Giorgi Shelegia</span><span lang="ka">გიორგი შელეგია</span></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=ESStquKllDg"><strong><span lang="en">Roblox: is there real money in it?</span><span lang="ka">Roblox: იშოვება თუ არა რეალური ფული?</span></strong><span><span lang="en">Shalva Inashvili and Merabi Gignadze, Radius Games</span><span lang="ka">შალვა ინაშვილი და მერაბი გიგნაძე, RADIUS GAMES</span></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=vGQcV5toXyA"><strong><span lang="en">How we buried 200,000 lari in game development</span><span lang="ka">როგორ დავმარხეთ 200,000 ლარი გეიმდეველოპმენტში</span></strong><span><span lang="en">Giorgi Chitidze, Revolt Entertainment</span><span lang="ka">გიორგი ჩიტიძე, Revolt Entertainment</span></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=ffN5MdugCSw"><strong><span lang="en">What is really happening in Georgian game dev?</span><span lang="ka">რა ხდება რეალურად ქართულ Game Dev-ში?</span></strong><span><span lang="en">Giorgi Chkrunishvili, Mad Moa Studio</span><span lang="ka">გიორგი ჭყრუნიშვილი, Mad Moa Studio</span></span></a></li>
+</ol></div></section>
+
+<section class="band" id="teaching"><div class="in two">
+<div><h2><span lang="en">Teaching and talks</span><span lang="ka">სწავლება და გამოსვლები</span></h2>
+<dl>
+<div><dt>2022–</dt><dd><span lang="en">Head of the game development department, IT Academy STEP, Tbilisi. Lecturer there since 2023, in Unity game development and QA.</span><span lang="ka">გეიმდეველოპმენტის კათედრის ხელმძღვანელი, IT აკადემია STEP, თბილისი. 2023-დან იქვე ლექტორი: თამაშების შექმნა Unity-ზე და QA.</span></dd></div>
+<div><dt>2026</dt><dd><span lang="en">Hands-on workshop on using AI at work, DataFest in Bolnisi.</span><span lang="ka">პრაქტიკული ვორქშოპი AI-ის სამუშაოში გამოყენებაზე, DataFest ბოლნისში.</span></dd></div>
+<div><dt>2018</dt><dd><span lang="en"><a href="https://events.gita.gov.ge/events/game-talk-თამაშის-იდეა-და-მისი-ვალ/">Speaker at the first Game Talk</a>, Tbilisi Technopark: a game idea and how to validate it.</span><span lang="ka"><a href="https://events.gita.gov.ge/events/game-talk-თამაშის-იდეა-და-მისი-ვალ/">პირველი Game Talk-ის სპიკერი</a>, თბილისის ტექნოპარკი: თამაშის იდეა და მისი ვალიდაცია.</span></dd></div>
+<div><dt>2017</dt><dd><span lang="en">Organiser and speaker, GameJam 2017.</span><span lang="ka">GameJam 2017-ის ორგანიზატორი და სპიკერი.</span></dd></div>
+</dl></div>
+<div><h2><span lang="en">In the press</span><span lang="ka">მედიაში</span></h2>
+<dl>
+<div><dt><span lang="en">Dec 2026</span><span lang="ka">დეკ. 2026</span></dt><dd><a href="https://marketer.ge/it-step-datafest-bolnisi">Marketer.ge</a><br><span lang="en">DataFest leaves Tbilisi for the first time, with comments on bringing AI skills to the regions.</span><span lang="ka">DataFest პირველად გავიდა თბილისიდან; კომენტარი AI-ცოდნის რეგიონებში მიტანაზე.</span></dd></div>
+<div><dt><span lang="en">Oct 2024</span><span lang="ka">ოქტ. 2024</span></dt><dd><a href="https://www.marketer.ge/anti-gaming-danatovari/">Marketer.ge</a><br><span lang="en">Interview on how the board game Danatovari was made, and what the studio is for.</span><span lang="ka">ინტერვიუ იმაზე, როგორ შეიქმნა „დანატოვარი“ და რისთვის არსებობს სტუდია.</span></dd></div>
+</dl></div>
+</div></section>
+
+<section class="band work" id="work"><div class="in">
+<h2><span lang="en">Ten years, mostly running teams</span><span lang="ka">ათი წელი, უმეტესად გუნდების მართვაში</span></h2>
+<div>
+<div class="row ax"><span></span><div><span style="left:0">2017</span><span style="left:30%">2020</span><span style="left:60%">2023</span><span style="left:90%">2026</span></div></div>
+<div class="row now"><span><strong>Anti-Gaming Studio</strong><br><span><span lang="en">Founder, CEO, game designer</span><span lang="ka">დამფუძნებელი, დირექტორი, გეიმდიზაინერი</span></span></span><div class="bar"><i style="left:0;right:0"></i></div></div>
+<div class="row"><span><strong>Flash Design Studio</strong><br><span><span lang="en">Senior project development manager</span><span lang="ka">პროექტების მენეჯერი</span></span></span><div class="bar"><i style="left:16.7%;width:10.8%"></i></div></div>
+<div class="row"><span><strong>VRex Immersive</strong><br><span><span lang="en">Project manager</span><span lang="ka">პროექტების მენეჯერი</span></span></span><div class="bar"><i style="left:26.7%;width:8.3%"></i></div></div>
+<div class="row"><span><strong>Georgian Innovation Group</strong><br><span><span lang="en">Head of development, hardware prototypes</span><span lang="ka">დეველოპმენტის ხელმძღვანელი, ჰარდვეარის პროტოტიპები</span></span></span><div class="bar"><i style="left:35%;width:12.5%"></i></div></div>
+<div class="row"><span><strong>SmartSoft</strong><br><span><span lang="en">Manager of X Games development</span><span lang="ka">X თამაშების განვითარების მენეჯერი</span></span></span><div class="bar"><i style="left:49.2%;width:5.8%"></i></div></div>
+<div class="row now"><span><strong>IT Academy STEP</strong><br><span><span lang="en">Head of game development, lecturer</span><span lang="ka">გეიმდეველოპმენტის კათედრის ხელმძღვანელი, ლექტორი</span></span></span><div class="bar"><i style="left:54.2%;right:0"></i></div></div>
+<div class="row"><span><strong>500ml</strong><br><span><span lang="en">CEO of a digital agency, since closed</span><span lang="ka">ციფრული სააგენტოს დირექტორი, კომპანია დაიხურა</span></span></span><div class="bar"><i style="left:64.2%;width:20%"></i></div></div>
+<div class="row now"><span><strong>Game Nations</strong><br><span><span lang="en">Chapter chair, Georgia</span><span lang="ka">საქართველოს წარმომადგენლობის ხელმძღვანელი</span></span></span><div class="bar"><i style="left:91.7%;right:0"></i></div></div>
+</div>
+<p><span lang="en">Red bars are current. I studied computer science at Tbilisi State University. I work in Georgian, English and Russian.</span><span lang="ka">წითლად ახლანდელი საქმეებია. კომპიუტერულ მეცნიერებებს თბილისის სახელმწიფო უნივერსიტეტში ვსწავლობდი. ვმუშაობ ქართულად, ინგლისურად და რუსულად.</span></p>
+</div></section>
+
+<footer class="band" id="contact"><div class="in">
+<h2><span lang="en">Talk to me about games</span><span lang="ka">ვილაპარაკოთ თამაშებზე</span></h2>
+<p><span lang="en">Write if you want a speaker, a podcast guest or host, a way into the Georgian scene, or a designer’s opinion on your build. LinkedIn is the quickest.</span><span lang="ka">მომწერე, თუ გჭირდება სპიკერი, პოდკასტის სტუმარი ან წამყვანი, გზა ქართულ სცენაზე ან დიზაინერის აზრი შენს ბილდზე. ყველაზე სწრაფი LinkedIn-ია.</span></p>
+<ul>
+<li><a href="https://www.linkedin.com/in/david-chubabria-a35441127/">LinkedIn</a></li>
+<li><a href="https://chubabria.itch.io/">itch.io</a></li>
+<li><a href="https://antigamingstudio.ge/">Anti-Gaming Studio</a></li>
+<li><a href="https://www.tiktok.com/@davidchuba">TikTok</a></li>
+</ul>
+<small>© 2026 <span lang="en">David Chubabria</span><span lang="ka">დავით ჭუბაბრია</span></small>
+</div></footer>
+<script>
+{
+const r=document.documentElement,set=l=>{r.dataset.l=l;r.lang=l;document.title=l=='ka'?'დავით ჭუბაბრია':'David Chubabria'};
+try{if(localStorage.davidLang=='ka')set('ka')}catch{}
+document.getElementById('lang').addEventListener('click',()=>{const l=r.dataset.l=='en'?'ka':'en';set(l);try{localStorage.davidLang=l}catch{}});
+}
+</script>
+</body>
+</html>

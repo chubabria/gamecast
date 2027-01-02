@@ -1,5 +1,5 @@
 // GameCast ადმინ პანელი: შესვლა Google-ით (ggi-ის Supabase), წერა მხოლოდ ggi-ის ადმინს შეუძლია (RLS).
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+import { createClient } from './vendor/supabase-2.121.0.js';
 import { SUPABASE_URL, SUPABASE_KEY, CATEGORIES, coverOf } from './config.js';
 
 const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
